@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Portal Médico Global</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial;
+}
+
+body{
+background:#eef3f7;
+}
+
+/* HEADER */
+
+header{
+background:#0a6fae;
+color:white;
+padding:20px;
+}
+
+header h1{
+text-align:center;
+}
+
+/* NAV */
+
+nav{
+background:#0d8ed1;
+display:flex;
+justify-content:center;
+gap:30px;
+padding:12px;
+}
+
+nav a{
+color:white;
+text-decoration:none;
+font-weight:bold;
+}
+
+/* SEARCH */
+
+.search{
+text-align:center;
+padding:20px;
+}
+
+.search input{
+width:60%;
+padding:12px;
+border-radius:6px;
+border:1px solid #ccc;
+font-size:16px;
+}
+
+/* GRID */
+
+.container{
+width:90%;
+margin:auto;
+}
+
+.grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+gap:20px;
+}
+
+/* CARD */
+
+.card{
+background:white;
+border-radius:10px;
+padding:18px;
+box-shadow:0 4px 10px rgba(0,0,0,0.1);
+cursor:pointer;
+transition:0.3s;
+}
+
+.card:hover{
+transform:translateY(-5px);
+}
+
+.card h3{
+color:#0a6fae;
+margin-bottom:10px;
+}
+
+/* ARTICLE */
+
+.article{
+background:white;
+margin-top:30px;
+padding:25px;
+border-radius:10px;
+box-shadow:0 4px 10px rgba(0,0,0,0.1);
+}
+
+/* SECTIONS */
+
+.section{
+background:white;
+margin-top:40px;
+padding:25px;
+border-radius:10px;
+box-shadow:0 4px 10px rgba(0,0,0,0.1);
+}
+
+.section h2{
+color:#0a6fae;
+margin-bottom:15px;
+}
+
+/* FOOTER */
+
+footer{
+margin-top:40px;
+background:#0a6fae;
+color:white;
+text-align:center;
+padding:20px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<header>
+
+<h1>Enciclopedia Médica Global</h1>
+
+</header>
+
+<nav>
+
+<a href="#enfermedades">Enfermedades</a>
+<a href="#rcp">RCP</a>
+<a href="#protocolos">Protocolos</a>
+
+</nav>
+
+<div class="search">
+
+<input type="text" id="buscador" placeholder="Buscar enfermedad..." onkeyup="buscar()">
+
+</div>
+
+<div class="container">
+
+<h2 id="enfermedades">Base Médica</h2>
+
+<div class="grid" id="lista"></div>
+
+<div id="articulo" class="article"></div>
+
+
+<div class="section" id="rcp">
+
+<h2>Guía Profesional de RCP</h2>
+
+<p>1. Verificar conciencia.</p>
+<p>2. Llamar a emergencias.</p>
+<p>3. Colocar manos en el centro del pecho.</p>
+<p>4. Realizar compresiones profundas.</p>
+<p>5. Ritmo: 100–120 compresiones por minuto.</p>
+<p>6. Relación 30 compresiones / 2 ventilaciones.</p>
+
+</div>
+
+
+<div class="section" id="protocolos">
+
+<h2>Protocolos Internacionales</h2>
+
+<h3>Estados Unidos</h3>
+<p>Sistema de emergencia 911. Uso de desfibrilador automático recomendado.</p>
+
+<h3>Europa</h3>
+<p>Número 112. Evaluación rápida y RCP inmediata.</p>
+
+<h3>Colombia</h3>
+<p>Número 123. Sistema integrado de emergencias médicas.</p>
+
+<h3>México</h3>
+<p>Número 911. Protocolos basados en atención prehospitalaria.</p>
+
+</div>
+
+</div>
+
+<footer>
+
+Portal educativo de medicina
+
+</footer>
+
+
+<script>
+
+/* BASE DE ENFERMEDADES */
+
+const baseEnfermedades=[
+
+"Hipertensión",
+"Diabetes",
+"Asma",
+"Neumonía",
+"Hipoxia",
+"Infarto",
+"Arritmia",
+"Insuficiencia cardíaca",
+"Trombosis",
+"Anemia",
+"Artritis",
+"Osteoporosis",
+"Epilepsia",
+"Parkinson",
+"Alzheimer",
+"Migraña",
+"Depresión",
+"Ansiedad",
+"Esquizofrenia",
+"Bronquitis",
+"EPOC",
+"Tuberculosis",
+"Gastritis",
+"Úlcera gástrica",
+"Hepatitis",
+"Cirrosis",
+"Pancreatitis",
+"Colelitiasis",
+"Insuficiencia renal",
+"Cálculos renales",
+"Cáncer de pulmón",
+"Cáncer de mama",
+"Cáncer de colon",
+"Cáncer de próstata"
+
+]
+
+
+const enfermedades=[]
+
+for(let i=0;i<300;i++){
+
+let nombre=baseEnfermedades[i % baseEnfermedades.length]+" "+(i+1)
+
+enfermedades.push({
+
+nombre:nombre,
+
+descripcion:"Enfermedad que puede afectar diferentes sistemas del organismo.",
+
+sintomas:"Dolor, fiebre, fatiga, alteraciones funcionales.",
+
+diagnostico:"Evaluación clínica, análisis de laboratorio y estudios de imagen.",
+
+tratamiento:"Medicamentos, cirugía o tratamiento específico.",
+
+prevencion:"Higiene, vacunación y estilo de vida saludable.",
+
+protocolo:"Evaluar signos vitales, estabilizar paciente y trasladar a centro médico."
+
+})
+
+}
+
+
+/* MOSTRAR */
+
+const lista=document.getElementById("lista")
+const articulo=document.getElementById("articulo")
+
+function mostrar(){
+
+lista.innerHTML=""
+
+enfermedades.forEach((e,i)=>{
+
+lista.innerHTML+=`
+
+<div class="card" onclick="abrir(${i})">
+
+<h3>${e.nombre}</h3>
+
+<p>${e.descripcion}</p>
+
+</div>
+
+`
+
+})
+
+}
+
+function abrir(i){
+
+let e=enfermedades[i]
+
+articulo.innerHTML=`
+
+<h2>${e.nombre}</h2>
+
+<h3>Descripción</h3>
+<p>${e.descripcion}</p>
+
+<h3>Síntomas</h3>
+<p>${e.sintomas}</p>
+
+<h3>Diagnóstico</h3>
+<p>${e.diagnostico}</p>
+
+<h3>Tratamiento</h3>
+<p>${e.tratamiento}</p>
+
+<h3>Prevención</h3>
+<p>${e.prevencion}</p>
+
+<h3>Protocolo</h3>
+<p>${e.protocolo}</p>
+
+`
+
+}
+
+function buscar(){
+
+let texto=document.getElementById("buscador").value.toLowerCase()
+
+let cards=document.querySelectorAll(".card")
+
+cards.forEach(c=>{
+
+if(c.innerText.toLowerCase().includes(texto)){
+c.style.display="block"
+}else{
+c.style.display="none"
+}
+
+})
+
+}
+
+mostrar()
+
+</script>
+
+</body>
+
+</html>
