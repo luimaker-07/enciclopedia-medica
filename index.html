@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+<meta charset="UTF-8">
+<title>Enciclopedia Médica Mundial</title>
+
+<style>
+
+body{
+font-family:Arial;
+margin:0;
+background:#eef3f7;
+}
+
+header{
+background:#0b6fa4;
+color:white;
+text-align:center;
+padding:25px;
+}
+
+nav{
+background:#0e87c8;
+padding:10px;
+text-align:center;
+}
+
+nav a{
+color:white;
+margin:15px;
+text-decoration:none;
+font-weight:bold;
+}
+
+.search{
+text-align:center;
+margin:20px;
+}
+
+.search input{
+width:60%;
+padding:12px;
+font-size:16px;
+}
+
+.container{
+width:90%;
+margin:auto;
+}
+
+.grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+gap:20px;
+}
+
+.card{
+background:white;
+padding:15px;
+border-radius:10px;
+cursor:pointer;
+box-shadow:0 3px 8px rgba(0,0,0,0.1);
+}
+
+.card:hover{
+transform:scale(1.03);
+}
+
+.article{
+background:white;
+padding:25px;
+margin-top:30px;
+border-radius:10px;
+box-shadow:0 3px 8px rgba(0,0,0,0.1);
+}
+
+.section{
+background:white;
+padding:25px;
+margin-top:30px;
+border-radius:10px;
+}
+
+footer{
+background:#0b6fa4;
+color:white;
+text-align:center;
+padding:20px;
+margin-top:40px;
+}
+
+h3{
+color:#0b6fa4;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<header>
+
+<h1>Enciclopedia Médica y Emergencias</h1>
+<p>Base médica educativa con enfermedades y protocolos</p>
+
+</header>
+
+<nav>
+
+<a href="#enfermedades">Enfermedades</a>
+<a href="#rcp">Guía RCP</a>
+<a href="#protocolos">Protocolos</a>
+
+</nav>
+
+<div class="search">
+
+<input type="text" id="buscador" placeholder="Buscar enfermedad..." onkeyup="buscar()">
+
+</div>
+
+<div class="container">
+
+<h2 id="enfermedades">Base de Enfermedades</h2>
+
+<div class="grid" id="lista"></div>
+
+<div id="articulo" class="article"></div>
+
+
+<div class="section" id="rcp">
+
+<h2>Guía de Reanimación Cardiopulmonar (RCP)</h2>
+
+<p>1. Verificar si la persona responde.</p>
+<p>2. Llamar a emergencias.</p>
+<p>3. Colocar manos en el centro del pecho.</p>
+<p>4. Realizar compresiones fuertes y rápidas.</p>
+<p>5. Frecuencia: 100-120 compresiones por minuto.</p>
+<p>6. Relación: 30 compresiones y 2 ventilaciones.</p>
+<p>7. Continuar hasta llegada de ayuda médica.</p>
+
+</div>
+
+
+<div class="section" id="protocolos">
+
+<h2>Protocolos Internacionales</h2>
+
+<h3>Estados Unidos</h3>
+<p>Número de emergencias: 911. Uso de desfibrilador automático cuando esté disponible.</p>
+
+<h3>Europa</h3>
+<p>Número de emergencias: 112. Evaluación rápida y RCP inmediata.</p>
+
+<h3>Colombia</h3>
+<p>Número de emergencias: 123. Atención coordinada por sistema nacional de emergencias.</p>
+
+<h3>México</h3>
+<p>Número de emergencias: 911. Protocolos basados en atención prehospitalaria.</p>
+
+</div>
+
+</div>
+
+
+<footer>
+
+Enciclopedia médica educativa
+
+</footer>
+
+
+
+<script>
+
+
+const nombresEnfermedades=[
+
+"Hipertensión",
+"Diabetes",
+"Asma",
+"Neumonía",
+"Hipoxia",
+"Infarto",
+"Arritmia",
+"Insuficiencia cardíaca",
+"Trombosis",
+"Anemia",
+"Artritis",
+"Osteoporosis",
+"Epilepsia",
+"Parkinson",
+"Alzheimer",
+"Migraña",
+"Depresión",
+"Ansiedad",
+"Esquizofrenia",
+"Bronquitis",
+"EPOC",
+"Tuberculosis",
+"Gastritis",
+"Úlcera gástrica",
+"Hepatitis",
+"Cirrosis",
+"Pancreatitis",
+"Colelitiasis",
+"Insuficiencia renal",
+"Cálculos renales",
+"Cáncer de pulmón",
+"Cáncer de mama",
+"Cáncer de colon",
+"Cáncer de próstata",
+"Leucemia",
+"Linfoma",
+"Melanoma",
+"Dengue",
+"Zika",
+"Chikungunya",
+"Malaria",
+"Fiebre amarilla",
+"COVID-19",
+"Gripe",
+"Varicela",
+"Sarampión",
+"Rubéola",
+"Paperas",
+"Meningitis",
+"Sepsis"
+
+]
+
+
+const enfermedades=[]
+
+
+for(let i=0;i<300;i++){
+
+let nombre=nombresEnfermedades[i % nombresEnfermedades.length]+" "+(i+1)
+
+enfermedades.push({
+
+nombre:nombre,
+
+descripcion:"Enfermedad médica que puede afectar diferentes sistemas del organismo.",
+
+sintomas:"Dolor, fatiga, fiebre, dificultad respiratoria o alteraciones funcionales.",
+
+diagnostico:"Evaluación clínica, análisis de laboratorio y estudios de imagen.",
+
+tratamiento:"Medicamentos, cambios en estilo de vida y seguimiento médico.",
+
+prevencion:"Vacunación, higiene adecuada, alimentación saludable y ejercicio.",
+
+protocolo:"Evaluar signos vitales, estabilizar al paciente, administrar tratamiento inicial y trasladar a centro médico si es necesario."
+
+})
+
+}
+
+
+
+const lista=document.getElementById("lista")
+const articulo=document.getElementById("articulo")
+
+
+
+function mostrar(){
+
+lista.innerHTML=""
+
+enfermedades.forEach((e,i)=>{
+
+lista.innerHTML+=`
+
+<div class="card" onclick="abrir(${i})">
+
+<h3>${e.nombre}</h3>
+
+<p>${e.descripcion}</p>
+
+</div>
+
+`
+
+})
+
+}
+
+
+
+function abrir(i){
+
+let e=enfermedades[i]
+
+articulo.innerHTML=`
+
+<h2>${e.nombre}</h2>
+
+<h3>Descripción</h3>
+<p>${e.descripcion}</p>
+
+<h3>Síntomas</h3>
+<p>${e.sintomas}</p>
+
+<h3>Diagnóstico</h3>
+<p>${e.diagnostico}</p>
+
+<h3>Tratamiento</h3>
+<p>${e.tratamiento}</p>
+
+<h3>Prevención</h3>
+<p>${e.prevencion}</p>
+
+<h3>Protocolo de emergencia</h3>
+<p>${e.protocolo}</p>
+
+`
+
+}
+
+
+
+function buscar(){
+
+let texto=document.getElementById("buscador").value.toLowerCase()
+
+let cards=document.querySelectorAll(".card")
+
+cards.forEach(c=>{
+
+if(c.innerText.toLowerCase().includes(texto)){
+c.style.display="block"
+}else{
+c.style.display="none"
+}
+
+})
+
+}
+
+
+
+mostrar()
+
+
+</script>
+
+</body>
+</html>
